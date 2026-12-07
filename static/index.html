@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mappatura Dublin Core</title>
+  <link rel="stylesheet" href="./static/style.css?v=3">
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <h1>Mappatura Dublin Core</h1>
+      <p>Collega i campi di un database SQLite ai termini DCMI.</p>
+    </div>
+  </header>
+
+  <main class="frame">
+    <p id="mapping-status" class="selection-status" role="status" aria-live="polite">
+      Apri un database SQLite per iniziare.
+    </p>
+
+    <div class="workspace" aria-label="Campi e termini da collegare">
+      <section class="pane" aria-labelledby="origin-title">
+        <div class="pane-header">
+          <h2 id="origin-title">Database SQLite</h2>
+          <label class="button file-control">
+            Apri file SQLite
+            <input id="database-file" type="file" accept=".db,.sqlite,.sqlite3,.db3,application/vnd.sqlite3">
+          </label>
+          <p id="database-name" class="file-name">Nessun database aperto</p>
+          <p class="hint">File SQLite fino a 50 MiB</p>
+          <p id="upload-message" class="notice" role="status" aria-live="polite" hidden></p>
+          <label class="input-label" for="table-select">Tabella</label>
+          <select id="table-select" disabled>
+            <option>Scegli prima un file</option>
+          </select>
+        </div>
+
+        <div class="list-heading">
+          <h3>Campi della tabella</h3>
+          <span id="field-count" class="count"></span>
+        </div>
+        <p id="fields-empty" class="empty">Dopo il caricamento, qui compaiono i campi della tabella selezionata.</p>
+        <ul id="fields" class="choices" aria-label="Campi SQLite"></ul>
+      </section>
+
+      <section class="pane" aria-labelledby="target-title">
+        <div class="pane-header">
+          <h2 id="target-title">DCMI Terms</h2>
+          <p class="prefixed"><code>dcterms:</code></p>
+          <label class="input-label" for="term-search">Cerca un termine</label>
+          <input id="term-search" type="search" placeholder="Es. titolo, spatial, dcterms:source" autocomplete="off">
+        </div>
+
+        <div class="list-heading">
+          <h3>Proprietà Dublin Core</h3>
+          <span id="term-count" class="count"></span>
+        </div>
+        <p id="terms-empty" class="empty" hidden>Nessun termine corrisponde alla ricerca.</p>
+        <ul id="terms" class="choices" aria-label="Proprietà DCMI"></ul>
+        <div class="pane-foot">
+          <a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-2"
+             target="_blank" rel="noopener noreferrer">Documentazione DCMI Terms</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="mapping" aria-labelledby="mapping-title">
+      <div class="mapping-header">
+        <div>
+          <h2 id="mapping-title">Corrispondenze</h2>
+          <p id="mapping-count" class="hint">0 corrispondenze</p>
+        </div>
+        <div class="mapping-actions">
+          <a id="open-preview" class="button" target="_blank" rel="noopener noreferrer"
+             aria-disabled="true" title="Apri la griglia in una nuova scheda">Visualizza record mappati</a>
+          <button id="export-mapping" class="button secondary" type="button" disabled>Scarica mapping JSON</button>
+          <button id="import-mapping" class="button secondary" type="button" disabled>Carica mapping JSON</button>
+          <input id="mapping-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <p id="mapping-import-message" class="notice mapping-notice" role="status" hidden></p>
+      <p id="mapping-empty" class="empty">Seleziona un campo e un termine per aggiungere la prima corrispondenza.</p>
+      <div id="mapping-table" class="mapping-table" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Campo SQLite</th>
+              <th scope="col">Termine DCMI</th>
+              <th scope="col">Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="mapping-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="mapping-replace-dialog" class="dialog" aria-labelledby="mapping-replace-title">
+    <h2 id="mapping-replace-title"></h2>
+    <p id="mapping-replace-detail"></p>
+    <div class="dialog-actions">
+      <button id="mapping-replace-cancel" class="button secondary" type="button" autofocus>Annulla</button>
+      <button id="mapping-replace-proceed" class="button secondary" type="button"></button>
+      <button id="mapping-replace-save" class="button" type="button"></button>
+    </div>
+  </dialog>
+
+  <dialog id="mapping-source-dialog" class="dialog" aria-labelledby="mapping-source-title">
+    <h2 id="mapping-source-title">Scegli il mapping da applicare</h2>
+    <p>Il file contiene corrispondenze per più tabelle.</p>
+    <label class="input-label" for="mapping-source-table">Tabella nel file JSON</label>
+    <select id="mapping-source-table"></select>
+    <div class="dialog-actions">
+      <button id="mapping-source-cancel" class="button secondary" type="button">Annulla</button>
+      <button id="mapping-source-apply" class="button" type="button">Applica mapping</button>
+    </div>
+  </dialog>
+
+  <noscript>Attiva JavaScript nel browser per selezionare le corrispondenze.</noscript>
+  <script type="module" src="./static/app.js?v=3"></script>
+</body>
+</html>

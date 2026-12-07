@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record mappati · Dublin Core</title>
+  <link rel="stylesheet" href="./static/style.css?v=3">
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <h1>Record mappati in Dublin Core</h1>
+      <p id="records-file" class="file-name" hidden></p>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="records-card" aria-label="Record della tabella">
+      <div id="records-controls" class="records-controls" hidden>
+        <div class="records-picker">
+          <label class="input-label" for="records-table">Tabella SQLite</label>
+          <select id="records-table"></select>
+        </div>
+        <p id="records-count" class="records-count" role="status"></p>
+      </div>
+      <div id="rdf-toolbar" class="rdf-toolbar" hidden>
+        <p class="hint">Seleziona un valore nella griglia per associargli un URI o IRI.</p>
+        <div class="rdf-actions">
+          <label class="checkbox-label">
+            <input id="rdf-include-iris" type="checkbox" checked disabled>
+            Includi le sostituzioni URI/IRI
+          </label>
+          <button id="rdf-export" class="button" type="button" disabled>Scarica Dublin Core RDF/XML</button>
+        </div>
+        <p id="rdf-message" class="notice" role="status" hidden></p>
+      </div>
+      <div id="records-scroll" class="records-scroll" role="region"
+           aria-label="Griglia dei record Dublin Core" tabindex="0" hidden>
+        <table>
+          <thead><tr id="records-head"></tr></thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+      <p id="records-empty" class="empty" hidden>La tabella non contiene record.</p>
+      <p id="records-error" class="empty records-error" role="alert" hidden></p>
+      <div id="records-footer" class="records-footer" hidden>
+        <button id="records-more" class="button secondary" type="button">Mostra altri record</button>
+      </div>
+      <noscript><p class="empty">Attiva JavaScript per visualizzare i record.</p></noscript>
+    </section>
+  </main>
+
+  <dialog id="iri-dialog" class="dialog" aria-labelledby="iri-title">
+    <h2 id="iri-title">Associa URI o IRI</h2>
+    <p id="iri-context" class="hint"></p>
+    <p class="input-label">Valore originale</p>
+    <p id="iri-original" class="iri-original"></p>
+    <form id="iri-form">
+      <label class="input-label" for="iri-input">URI o IRI assoluto</label>
+      <input id="iri-input" type="text" maxlength="4096" autocomplete="off" spellcheck="false"
+             placeholder="https://esempio.it/risorsa" aria-describedby="iri-error" autofocus>
+      <p id="iri-error" class="notice is-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="iri-cancel" class="button secondary" type="button">Annulla</button>
+        <button id="iri-reset" class="button secondary" type="button">Ripristina originale</button>
+        <button class="button" type="submit">Applica</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./static/anteprima.js?v=3"></script>
+</body>
+</html>
