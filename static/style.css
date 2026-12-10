@@ -19,9 +19,21 @@ body { margin: 0; min-width: 280px; }
 .frame { width: min(1216px, calc(100% - 48px)); margin-inline: auto; }
 .masthead { color: #fffef9; background: #1d3d34; }
 .masthead .frame { padding-block: 26px; }
+.course-brand { display: flex; align-items: center; gap: clamp(14px, 3vw, 30px); }
+.course-brand > div { min-width: 0; }
+.course-logo {
+  display: block;
+  width: clamp(174px, 22vw, 218px);
+  height: auto;
+  flex: none;
+  background: white;
+  border-radius: 6px;
+}
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(1.85rem, 3.5vw, 2.65rem); line-height: 1.12; letter-spacing: -.035em; }
-.masthead p { margin-top: 9px; color: #dde7df; line-height: 1.5; }
+.masthead p { margin-top: 3px; color: #dde7df; line-height: 1.45; overflow-wrap: anywhere; }
+.masthead .course-credits { margin-top: 6px; font-size: .96rem; }
+.masthead .program-title { margin-top: 10px; color: #fffef9; font-size: 1.05rem; font-weight: 690; }
 main.frame { padding-block: 22px 40px; }
 a { color: #20583f; text-underline-offset: 3px; }
 button, select, input { font: inherit; }
@@ -299,4 +311,7 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
   .mapping td:last-child { width: min-content; }
   .records-controls, .records-footer, .rdf-toolbar { padding-inline: 14px; }
   .mapping-notice { margin-inline: 14px; }
+}
+@media (max-width: 540px) {
+  .course-brand { flex-direction: column; align-items: flex-start; }
 }
